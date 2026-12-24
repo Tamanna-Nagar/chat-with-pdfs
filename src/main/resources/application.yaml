@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: chat-with-pdfs
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        options:
+          temperature: 0.0
+          num-predict: 150
+          model: llama3.2
+      embedding:
+        options:
+          model: nomic-embed-text
+    vectorstore:
+      pgvector:
+        dimensions: 768
+        distance-type: COSINE_DISTANCE
+        index-type: HNSW
+        initialize-schema: true
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+
+llm:
+  base-url: http://localhost:11434
+
+logging:
+  level:
+    org.springframework.ai.chat.client.advisor: DEBUG
+
+app:
+  reingest: true

@@ -1,0 +1,16 @@
+# question | page | keyword
+What is the refund period? | 3 | 30 days
+How much is the return shipping fee? | 3 | 80 rupees
+Can I get a refund after downloading an e-book? | 4 | cannot be refunded
+When is shipping free? | 5 | 999 rupees or more
+How long is personal data kept? | 6 | 3 years
+How do I get my money back for a physical product? | 3 | request refund
+How quickly does the refund reach my bank account? | 3 | 5 to 7 business days
+What if my downloaded file is corrupted? | 4 | 48 hours
+Which payment methods do you accept? | 2 | net banking
+How can I get my account deleted? | 6 | 45 days
+How many times does the courier try to deliver? | 5 | 3 times
+How long do I have to cancel an order for free? | 2 | 2 hours
+Can I return opened earphones? | 4 | opened earphones
+Money was deducted but I got no order confirmation. What now? | 2 | do not pay again
+How long does express delivery take and what does it cost? | 5 | 150 rupees
