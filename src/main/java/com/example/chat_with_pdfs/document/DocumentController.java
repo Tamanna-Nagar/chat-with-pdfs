@@ -108,7 +108,7 @@ public class DocumentController
             %s
 
             Question: %s
-            """.formatted(context, req.question()))
+            """.formatted(context.context(), req.question()))
                 .call()
                 .content();
 

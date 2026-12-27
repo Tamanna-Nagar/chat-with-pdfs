@@ -70,7 +70,7 @@ public class DocumentService
         List<Document> chunks = store.similaritySearch(builder.build());
 
         String context = chunks.stream()
-                .map(d -> "[" + d.getMetadata().get("source") + "p." + d.getMetadata().get("page") +"]" + d.getText())
+                .map(d -> "[" + d.getMetadata().get("source") + " p." + d.getMetadata().get("page") +"]" + d.getText())
                 .collect(Collectors.joining("\n\n"));
 
         List<Sources> sources = chunks.stream()

@@ -33,7 +33,7 @@ build/
 .vscode/
 
 eval_report.jsonl
-run-tests.sh
 
 .env
 data/
+eval_answers.jsonl
