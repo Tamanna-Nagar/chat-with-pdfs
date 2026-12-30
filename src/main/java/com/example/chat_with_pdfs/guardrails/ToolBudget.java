@@ -14,9 +14,15 @@ public final class ToolBudget
 
     private ToolBudget() {}
 
-    public static void start() { LEFT.set(new AtomicInteger(MAX_CALLS)); }
+    public static void start()
+    {
+        LEFT.set(new AtomicInteger(MAX_CALLS));
+    }
 
-    public static void end() { LEFT.remove(); }
+    public static void end()
+    {
+        LEFT.remove();
+    }
 
     /** true = the tool may run. No budget set (other endpoints) = allowed. */
     public static boolean tryUse()

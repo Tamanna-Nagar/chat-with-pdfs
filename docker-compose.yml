@@ -1,0 +1,29 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: chatpdfs
+      POSTGRES_USER: chat
+      POSTGRES_PASSWORD: chat      # throwaway password for a local demo database
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chat -d chatpdfs"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/chatpdfs
+      DB_USER: chat
+      DB_PASSWORD: chat
+      SPRING_AI_OLLAMA_BASE_URL: http://host.docker.internal:11434
+
+volumes:
+  pgdata:

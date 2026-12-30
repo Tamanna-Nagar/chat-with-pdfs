@@ -50,9 +50,29 @@ flowchart LR
 
 ## Tech stack
 
-Java 25, Spring Boot 4.2.0, Spring AI 2.1.0, PostgreSQL with pgvector (Neon), Ollama (`llama3.2`, `nomic-embed-text`), Apache PDFBox 3.0.3, Maven.
+Java 25, Spring Boot 4.2.0, Spring AI 2.1.1, PostgreSQL with pgvector (Neon), Ollama (`llama3.2`, `nomic-embed-text`), Apache PDFBox 3.0.3, Maven.
 
 ## Run it
+
+### Quick start with Docker (no database account needed)
+
+Prerequisites: [Docker Desktop](https://www.docker.com/products/docker-desktop/) and [Ollama](https://ollama.com) running on your computer.
+
+```bash
+git clone https://github.com/Tamanna-Nagar/chat-with-pdfs.git && cd chat-with-pdfs
+ollama pull llama3.2 && ollama pull nomic-embed-text
+docker compose up --build
+```
+
+This starts the app on `http://localhost:8080` and a local PostgreSQL with pgvector. The database starts empty, so upload a PDF first:
+
+```bash
+curl -F "file=@sample-docs/policy.pdf" http://localhost:8080/api/documents
+```
+
+Ollama stays on your computer. The app container reaches it at `host.docker.internal:11434`. Stop with `docker compose down` (add `-v` to delete the stored data).
+
+### Run without Docker
 
 Prerequisites: Java 25 or newer, [Ollama](https://ollama.com), and a PostgreSQL database with the `vector` extension (a free [Neon](https://neon.tech) project works).
 
@@ -215,7 +235,7 @@ Results of `./attacks.sh` against a running app:
 - **No authentication or per-user isolation:** anyone who can reach the API can upload, list and delete documents. The `docId` filter limits a search to one document; it is not access control.
 - **Automated tests are minimal:** the application context test is disabled because it needs Ollama and a database. Unit tests for chunking, prompt building and the no-answer rule, and an integration test against a throwaway PostgreSQL, are next.
 - **No streaming** of answers.
-- **Local setup only:** there is no Docker Compose file yet.
+- **Ollama is not containerised:** Docker Compose runs the app and the database, but the models run in Ollama on the host machine, so Ollama must be installed and the models pulled first.
 
 ## What I learned
 
@@ -226,7 +246,7 @@ Results of `./attacks.sh` against a running app:
 
 ## Next steps
 
-- Unit and integration tests, and a Docker Compose file with the pgvector image.
+- Unit and integration tests.
 - Re-ranking, query rewriting and hybrid (keyword + vector) search for questions that use different words from the document.
 - Larger evaluation set with several documents, and an LLM judge for answer quality.
 - Streaming answers and a simple Angular UI with a sources panel.
