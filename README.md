@@ -4,6 +4,8 @@ A Spring Boot RAG application that answers questions from uploaded PDF documents
 
 Everything runs locally with Ollama (chat and embeddings) and PostgreSQL + pgvector. The demo documents are fictional sample files, so no real data is used.
 
+Related: [orders-mcp](https://github.com/Tamanna-Nagar/orders-mcp), a small MCP server in Java that exposes the same kind of order tools to any MCP client.
+
 ![Ask response](docs/ask-response.png) 
 
 ## Features

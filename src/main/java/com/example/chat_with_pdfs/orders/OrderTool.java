@@ -25,8 +25,7 @@ public class OrderTool
             return "Invalid order ID format. Please ask the user to provide a valid 3-digit order ID.";
         }
 
-        System.out.println("Tool Called with: " + id);
-        return service.find(id).map(o -> o.id() + "is" + o.status() + "and arriving in" + o.eta())
+        return service.find(id).map(o -> o.id() + " is " + o.status() + ", arriving in " + o.eta())
                 .orElse("No order found with :" + id);
     }
 }
